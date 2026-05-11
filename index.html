@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Calculadora web">
+      <article class="calculadora" aria-labelledby="calc-titulo">
+        <h1 id="calc-titulo" class="visually-hidden">Calculadora</h1>
+
+        <section class="display" aria-live="polite" aria-atomic="true">
+          <div class="display__operacao" data-display-operacao></div>
+          <div class="display__valor" data-display-valor>0</div>
+        </section>
+
+        <section class="teclado" aria-label="Teclado numérico">
+          <button type="button" class="btn btn--funcao" data-ac>AC</button>
+          <button type="button" class="btn btn--funcao" data-del>DEL</button>
+          <button type="button" class="btn btn--funcao" data-percent>%</button>
+          <button type="button" class="btn btn--operador" data-op="/">÷</button>
+
+          <button type="button" class="btn btn--numero" data-num="7">7</button>
+          <button type="button" class="btn btn--numero" data-num="8">8</button>
+          <button type="button" class="btn btn--numero" data-num="9">9</button>
+          <button type="button" class="btn btn--operador" data-op="*">×</button>
+
+          <button type="button" class="btn btn--numero" data-num="4">4</button>
+          <button type="button" class="btn btn--numero" data-num="5">5</button>
+          <button type="button" class="btn btn--numero" data-num="6">6</button>
+          <button type="button" class="btn btn--operador" data-op="-">−</button>
+
+          <button type="button" class="btn btn--numero" data-num="1">1</button>
+          <button type="button" class="btn btn--numero" data-num="2">2</button>
+          <button type="button" class="btn btn--numero" data-num="3">3</button>
+          <button type="button" class="btn btn--operador" data-op="+">+</button>
+
+          <button type="button" class="btn btn--funcao" data-toggle>±</button>
+          <button type="button" class="btn btn--numero" data-num="0">0</button>
+          <button type="button" class="btn btn--numero" data-num=".">.</button>
+          <button type="button" class="btn btn--igual" data-igual>=</button>
+        </section>
+
+        <section class="historico" aria-labelledby="historico-titulo">
+          <h2 id="historico-titulo" class="historico__titulo">Últimas operações</h2>
+          <ol class="historico__lista" data-historico start="1"></ol>
+        </section>
+      </article>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>

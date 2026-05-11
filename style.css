@@ -1,0 +1,229 @@
+:root {
+  --bg: #f4f4f9;
+  --display-bg: #252525;
+  --display-text: #39ff14;
+  --display-operacao: rgba(57, 255, 20, 0.65);
+  --numero: #e8e8ef;
+  --numero-text: #2a2a30;
+  --operador: #ff8c42;
+  --operador-text: #1a1208;
+  --funcao: #d0d0dc;
+  --funcao-text: #2a2a30;
+  --igual-bg: #3b82f6;
+  --igual-text: #fff;
+  --sombra-clara: #ffffff;
+  --sombra-escura: #c8c8d4;
+  --sombra-inset: #d8d8e4;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --transicao: 0.12s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: #1a1a22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  width: 100%;
+  max-width: 22rem;
+}
+
+.calculadora {
+  background: var(--bg);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 1.1rem;
+  box-shadow:
+    10px 10px 22px var(--sombra-escura),
+    -10px -10px 22px var(--sombra-clara);
+}
+
+.display {
+  background: var(--display-bg);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  min-height: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.25rem;
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.45),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+}
+
+.display__operacao {
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  color: var(--display-operacao);
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+.display__valor {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--display-text);
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  line-height: 1.2;
+}
+
+.display--erro .display__operacao,
+.display--erro .display__valor {
+  color: #ff6b6b;
+}
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.85rem 0.5rem;
+  cursor: pointer;
+  transition:
+    transform var(--transicao),
+    box-shadow var(--transicao),
+    background var(--transicao);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--numero {
+  color: var(--numero-text);
+  background: var(--numero);
+  box-shadow:
+    4px 4px 8px var(--sombra-escura),
+    -3px -3px 8px var(--sombra-clara);
+}
+
+.btn--operador {
+  color: var(--operador-text);
+  background: var(--operador);
+  box-shadow:
+    4px 4px 8px rgba(200, 100, 40, 0.35),
+    -2px -2px 6px rgba(255, 255, 255, 0.5);
+}
+
+.btn--funcao {
+  color: var(--funcao-text);
+  background: var(--funcao);
+  box-shadow:
+    4px 4px 8px var(--sombra-escura),
+    -3px -3px 8px var(--sombra-clara);
+}
+
+.btn--igual {
+  color: var(--igual-text);
+  background: var(--igual-bg);
+  box-shadow:
+    4px 4px 10px rgba(30, 80, 180, 0.45),
+    -2px -2px 6px rgba(255, 255, 255, 0.35);
+  font-size: 1.25rem;
+}
+
+.btn:hover {
+  filter: brightness(1.03);
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow:
+    inset 3px 3px 6px var(--sombra-inset),
+    inset -2px -2px 4px var(--sombra-clara);
+}
+
+.btn--igual:active {
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 40, 100, 0.45),
+    inset -1px -1px 4px rgba(255, 255, 255, 0.2);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.historico {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.historico__titulo {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b6b78;
+}
+
+.historico__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 7.5rem;
+  overflow-y: auto;
+}
+
+.historico__lista li {
+  font-size: 0.78rem;
+  color: #4a4a58;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    2px 2px 4px var(--sombra-escura),
+    -1px -1px 3px var(--sombra-clara);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 480px) {
+  .display__valor {
+    font-size: 1.85rem;
+  }
+
+  .btn {
+    font-size: 1.15rem;
+    padding: 0.95rem 0.5rem;
+  }
+}
